@@ -1,0 +1,467 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parth Sharma — AI Twin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B4268',
+        'on-primary': '#ECEEF5',
+        'primary-container': '#4A5382',
+        'on-primary-container': '#D6DAF0',
+        'secondary': '#4E9F7E',
+        'on-secondary': '#0C1F17',
+        'secondary-container': '#1A332A',
+        'on-secondary-container': '#A7D7C0',
+        'error': '#E58B8B',
+        'on-error': '#3B1212',
+        'background': '#111318',
+        'on-background': '#E2E4E9',
+        'surface': '#111318',
+        'surface-container-lowest': '#0D0F14',
+        'surface-container-low': '#161920',
+        'surface-container': '#1C2029',
+        'surface-container-high': '#242934',
+        'surface-container-highest': '#2D3340',
+        'on-surface': '#E2E4E9',
+        'on-surface-variant': '#9CA3AF',
+        'outline': '#4B5263',
+        'outline-variant': '#252934',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes pulseDot {
+      0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); }
+      40% { opacity: 1; transform: scale(1); }
+    }
+    .typing-dot-1 { animation: pulseDot 1.4s infinite ease-in-out 0s; }
+    .typing-dot-2 { animation: pulseDot 1.4s infinite ease-in-out 0.2s; }
+    .typing-dot-3 { animation: pulseDot 1.4s infinite ease-in-out 0.4s; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col md:flex-row bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-surface-container-lowest/80 backdrop-blur-sm hidden md:hidden" aria-hidden="true"></div>
+
+    <!-- Left Sidebar (Collapsible on Mobile) -->
+    <aside id="profile-sidebar" aria-label="Parth Sharma Profile and Quick Prompts" class="fixed inset-y-0 left-0 z-40 w-[300px] shrink-0 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between p-xl transform -translate-x-full md:translate-x-0 md:static md:min-h-[1024px] transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="md:min-h-[1024px]===md:min-h-screen">
+      <div class="flex flex-col gap-xl">
+
+        <!-- Mobile Close Button + Identity Header -->
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <!-- COMPONENT: avatar-initials -->
+            <div data-component-id="avatar-initials" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Parth Sharma initials" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary-container/60 border border-primary/50 text-on-primary-container shrink-0">
+              <span class="font-title text-title-md" data-design-text-token="title-md">PS</span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <h1 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Parth Sharma</h1>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">B.Tech CSE • PEC Chandigarh</p>
+            </div>
+          </div>
+
+          <button id="close-sidebar-btn" type="button" aria-label="Close sidebar" class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Status Pill -->
+        <div>
+          <!-- COMPONENT: chip-with-icon -->
+          <div data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-secondary-container/40 border border-secondary/30 text-on-secondary-container">
+            <span class="w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Online • Digital Twin</span>
+          </div>
+        </div>
+
+        <!-- Skills Section -->
+        <section aria-labelledby="skills-heading" class="flex flex-col gap-sm">
+          <h2 id="skills-heading" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Core Focus</h2>
+          <div class="flex flex-wrap gap-sm">
+            <!-- COMPONENT: chip-action -->
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-md py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">C++</span>
+            </span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-md py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">DSA</span>
+            </span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-md py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Python</span>
+            </span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-md py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Agentic AI</span>
+            </span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-md py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Probability Olympiads</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- Quick Prompts Section -->
+        <section aria-labelledby="quick-prompts-heading" class="flex flex-col gap-sm">
+          <h2 id="quick-prompts-heading" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Quick Prompts</h2>
+          <div class="flex flex-col gap-sm">
+            <!-- COMPONENT: card-interactive-2 -->
+            <button type="button" data-prompt-key="introduce" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="quick-prompt-btn w-full text-left p-md rounded-md bg-surface-container/60 border border-outline-variant hover:bg-surface-container-high hover:border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Introduce yourself</span>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">north_east</span>
+              </div>
+            </button>
+
+            <button type="button" data-prompt-key="technical" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="quick-prompt-btn w-full text-left p-md rounded-md bg-surface-container/60 border border-outline-variant hover:bg-surface-container-high hover:border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Technical interests</span>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">north_east</span>
+              </div>
+            </button>
+
+            <button type="button" data-prompt-key="probability" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="quick-prompt-btn w-full text-left p-md rounded-md bg-surface-container/60 border border-outline-variant hover:bg-surface-container-high hover:border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Probability Olympiad background</span>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">north_east</span>
+              </div>
+            </button>
+
+            <button type="button" data-prompt-key="contact" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="quick-prompt-btn w-full text-left p-md rounded-md bg-surface-container/60 border border-outline-variant hover:bg-surface-container-high hover:border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">How to contact Parth</span>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">north_east</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Bottom Sidebar Note -->
+      <footer class="pt-lg border-t border-outline-variant">
+        <div class="flex items-center gap-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">verified</span>
+          <p class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Replies strictly in formal English.</p>
+        </div>
+      </footer>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <div class="flex-1 flex flex-col min-h-[1024px] bg-surface min-w-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Glassmorphic Top Header -->
+      <header class="sticky top-0 z-20 bg-surface/80 backdrop-blur-md border-b border-outline-variant px-lg md:px-2xl py-md">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm min-w-0">
+            <button id="open-sidebar-btn" type="button" aria-label="Open profile sidebar" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded DEFAULT border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-primary text-[20px] shrink-0" aria-hidden="true">neurology</span>
+              <span class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">Parth Sharma — AI Twin</span>
+            </div>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="clear-chat-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded DEFAULT border border-outline-variant bg-surface-container/60 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_sweep</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Clear Chat</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Chat Message Stream -->
+      <main id="chat-container" class="flex-1 px-lg md:px-2xl py-2xl overflow-y-auto">
+        <div id="messages-list" class="max-w-3xl mx-auto flex flex-col gap-xl">
+
+          <!-- Initial AI Greeting -->
+          <div class="flex items-start gap-md">
+            <div role="img" aria-label="Parth Sharma AI Twin" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-container/60 border border-primary/50 text-on-primary-container shrink-0 mt-xs">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">PS</span>
+            </div>
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-lg rounded-lg bg-surface-container/80 border border-outline-variant text-on-surface max-w-prose">
+              <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                Good day. I am the digital twin of Parth Sharma, a first-year B.Tech Computer Science and Engineering student at Punjab Engineering College (PEC), Chandigarh. You may inquire about my work in C++, Data Structures &amp; Algorithms, Competitive Programming, Agentic AI, Neural Computer Sciences, or Probability Olympiads.
+              </p>
+            </article>
+          </div>
+
+          <!-- Sample User Message (Right Aligned, Indigo Accent) -->
+          <div class="flex justify-end">
+            <div class="px-lg py-md rounded-lg bg-primary text-on-primary max-w-prose">
+              <p class="font-body text-body-md text-on-primary text-pretty" data-design-text-token="body-md">
+                Could you outline your technical interests and academic focus at PEC Chandigarh?
+              </p>
+            </div>
+          </div>
+
+          <!-- Sample AI Twin Response (Left Aligned, Dark Translucent Card) -->
+          <div class="flex items-start gap-md">
+            <div role="img" aria-label="Parth Sharma AI Twin" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-container/60 border border-primary/50 text-on-primary-container shrink-0 mt-xs">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">PS</span>
+            </div>
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-lg rounded-lg bg-surface-container/80 border border-outline-variant text-on-surface max-w-prose flex flex-col gap-md">
+              <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                Certainly. My academic and engineering focus rests on three interconnected pillars:
+              </p>
+              <ul class="flex flex-col gap-sm text-on-surface-variant font-body text-body-md">
+                <li class="flex items-start gap-sm">
+                  <span class="text-primary font-title" aria-hidden="true">•</span>
+                  <span class="text-pretty" data-design-text-token="body-md"><strong class="text-on-surface font-medium">Algorithmic Systems:</strong> Competitive programming in C++, graph theory, dynamic programming, and low-latency data structures.</span>
+                </li>
+                <li class="flex items-start gap-sm">
+                  <span class="text-primary font-title" aria-hidden="true">•</span>
+                  <span class="text-pretty" data-design-text-token="body-md"><strong class="text-on-surface font-medium">Agentic AI &amp; Neural Sciences:</strong> Multi-step autonomous reasoning architectures, tool-augmented language models, and neural computation.</span>
+                </li>
+                <li class="flex items-start gap-sm">
+                  <span class="text-primary font-title" aria-hidden="true">•</span>
+                  <span class="text-pretty" data-design-text-token="body-md"><strong class="text-on-surface font-medium">Mathematical Probability:</strong> Combinatorial analysis, stochastic processes, and Olympiad-level probabilistic reasoning.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Smooth Typing Indicator Placeholder -->
+          <div id="typing-indicator" class="flex items-start gap-md">
+            <div role="img" aria-label="Parth Sharma AI Twin" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-container/60 border border-primary/50 text-on-primary-container shrink-0 mt-xs">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">PS</span>
+            </div>
+            <div class="inline-flex items-center gap-md px-lg py-md rounded-lg bg-surface-container/60 border border-outline-variant text-on-surface-variant">
+              <div class="flex items-center gap-xs" aria-hidden="true">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary typing-dot-1"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary typing-dot-2"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary typing-dot-3"></span>
+              </div>
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Thinking...</span>
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+      <!-- Bottom Sticky Input Bar -->
+      <div class="sticky bottom-0 z-20 bg-surface/90 backdrop-blur-md border-t border-outline-variant px-lg md:px-2xl py-lg">
+        <form id="chat-form" class="max-w-3xl mx-auto flex items-center gap-md">
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex-1">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Ask anything about Parth&#39;s profile</span>
+            <input id="chat-input" type="text" autocomplete="off" placeholder="Ask anything about Parth&#39;s profile..." class="w-full px-xl py-md rounded-full bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change">
+          </label>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="send-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary shadow-[0_0_14px_rgba(99,112,168,0.24)] hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('profile-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+      const messagesList = document.getElementById('messages-list');
+      const typingIndicator = document.getElementById('typing-indicator');
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const clearChatBtn = document.getElementById('clear-chat-btn');
+      const quickPromptBtns = document.querySelectorAll('.quick-prompt-btn');
+
+      let chatHistory = [];
+
+      const quickQuestions = {
+        introduce: 'Introduce yourself and your academic background.',
+        technical: 'What are your core technical interests and skills?',
+        probability: 'Tell me about your Probability Olympiad background.',
+        contact: 'How can I get in touch with Parth?'
+      };
+
+      typingIndicator.classList.add('hidden');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      function appendUserMessage(text) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'flex justify-end';
+        const bubble = document.createElement('div');
+        bubble.className = 'px-lg py-md rounded-lg bg-primary text-on-primary max-w-prose';
+        const p = document.createElement('p');
+        p.className = 'font-body text-body-md text-on-primary text-pretty whitespace-pre-wrap';
+        p.textContent = text;
+        bubble.appendChild(p);
+        wrapper.appendChild(bubble);
+        messagesList.insertBefore(wrapper, typingIndicator);
+      }
+
+      function appendAiMessage(text) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'flex items-start gap-md';
+        wrapper.innerHTML =
+          '<div role="img" aria-label="Parth Sharma AI Twin" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-container/60 border border-primary/50 text-on-primary-container shrink-0 mt-xs">' +
+          '<span class="font-label text-label-sm">PS</span>' +
+          '</div>';
+        const card = document.createElement('article');
+        card.className = 'p-lg rounded-lg bg-surface-container/80 border border-outline-variant text-on-surface max-w-prose';
+        const p = document.createElement('p');
+        p.className = 'font-body text-body-md text-on-surface text-pretty whitespace-pre-wrap';
+        p.textContent = text;
+        card.appendChild(p);
+        wrapper.appendChild(card);
+        messagesList.insertBefore(wrapper, typingIndicator);
+      }
+
+      async function handleQuery(questionText) {
+        const cleanText = questionText.trim();
+        if (!cleanText) return;
+
+        appendUserMessage(cleanText);
+        typingIndicator.classList.remove('hidden');
+        messagesList.appendChild(typingIndicator);
+        typingIndicator.scrollIntoView({ behavior: 'smooth', block: 'end' });
+
+        try {
+          const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: cleanText,
+              history: chatHistory
+            })
+          });
+          const data = await res.json();
+          const reply = data.reply || 'No response received from the server.';
+
+          typingIndicator.classList.add('hidden');
+          appendAiMessage(reply);
+
+          chatHistory.push({ role: 'user', content: cleanText });
+          chatHistory.push({ role: 'assistant', content: reply });
+        } catch (err) {
+          typingIndicator.classList.add('hidden');
+          appendAiMessage('I encountered a connection error while reaching the server. Please verify that the backend is running.');
+        }
+
+        messagesList.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      }
+
+      quickPromptBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-prompt-key');
+          const question = quickQuestions[key];
+          if (question) {
+            handleQuery(question);
+          }
+          closeSidebar();
+        });
+      });
+
+      chatForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const value = chatInput.value;
+        if (!value.trim()) return;
+        chatInput.value = '';
+        handleQuery(value);
+      });
+
+      clearChatBtn.addEventListener('click', function () {
+        chatHistory = [];
+        const children = Array.from(messagesList.children);
+        children.forEach(function (child) {
+          if (child !== typingIndicator) {
+            messagesList.removeChild(child);
+          }
+        });
+        typingIndicator.classList.add('hidden');
+        appendAiMessage('The conversation has been cleared. Please select a quick prompt or enter a question regarding Parth Sharma\'s academic and technical profile.');
+      });
+    })();
+  </script>
+
+
+</body></html>
